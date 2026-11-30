@@ -1,0 +1,47 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: files-manager-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, Linux]
+    timeout-minutes: 30
+    steps:
+      - name: Check out the deployed commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Build and restart the service
+        run: |
+          test -f /opt/raftfact-files/.env
+          docker compose \
+            --project-name files-manager \
+            --env-file /opt/raftfact-files/.env \
+            -f "$GITHUB_WORKSPACE/compose.yaml" \
+            up --build --detach --remove-orphans
+
+      - name: Verify the service responds
+        run: |
+          curl \
+            --fail \
+            --silent \
+            --show-error \
+            --retry 15 \
+            --retry-connrefused \
+            --retry-delay 2 \
+            --max-time 5 \
+            http://127.0.0.1:8080/ \
+            > /dev/null

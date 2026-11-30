@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Загрузите файл и поделитесь ссылкой"
+    />
+    <title>Raftfact Files</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">Raftfact<span>Files</span></a>
+      <span id="account-label" class="account-label"></span>
+      <button id="logout-button" class="button button-quiet" type="button" hidden>
+        Выйти
+      </button>
+    </header>
+
+    <main class="page">
+      <section id="auth-panel" class="panel auth-panel">
+        <p class="eyebrow">Личное хранилище</p>
+        <h1>Файлы — по ссылке</h1>
+        <p class="muted">Войдите или создайте аккаунт, чтобы загрузить файл.</p>
+        <div class="tabs" role="tablist" aria-label="Вход или регистрация">
+          <button id="login-tab" class="tab active" type="button">Войти</button>
+          <button id="register-tab" class="tab" type="button">Создать аккаунт</button>
+        </div>
+        <form id="auth-form">
+          <label>
+            Почта
+            <input name="email" type="email" autocomplete="email" required maxlength="254" />
+          </label>
+          <label>
+            Пароль
+            <input
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+              minlength="8"
+              maxlength="72"
+            />
+          </label>
+          <button id="auth-submit" class="button button-primary" type="submit" disabled>
+            Войти
+          </button>
+        </form>
+        <p id="auth-message" class="message" aria-live="polite"></p>
+      </section>
+
+      <section id="files-panel" class="panel files-panel" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Ваше хранилище</p>
+            <h1>Мои файлы</h1>
+          </div>
+        </div>
+        <form id="upload-form" class="upload-box">
+          <label class="file-picker">
+            <span>Выберите файл (до 100 МБ)</span>
+            <input name="file" type="file" required />
+          </label>
+          <button class="button button-primary" type="submit">Загрузить</button>
+        </form>
+        <p id="upload-message" class="message" aria-live="polite"></p>
+        <div class="list-heading">
+          <h2>Загруженное</h2>
+          <span id="file-count" class="muted"></span>
+        </div>
+        <ul id="file-list" class="file-list"></ul>
+        <p id="empty-state" class="empty-state" hidden>Здесь пока нет файлов.</p>
+      </section>
+    </main>
+  </body>
+</html>
